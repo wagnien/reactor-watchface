@@ -23,10 +23,10 @@ BEZEL = (201, 221)                          # seconds ring radii
 SKIP_SEGMENTS = {i % 60 for h in range(12) for i in (5 * h - 1, 5 * h)}  # under the hour markers
 GAUGE = (225, 112, 43, 55, -78, 78, 20)     # battery: cx, cy, r0, r1, start, end, segments
 HR_C, WX_C, RING = (100, 208), (350, 208), (40, 46)
-TIME_BOX = (117, 234, 216, 76)              # octagon frame x, y, w, h
-STEPS_BOX = (135, 313, 180, 41)
-STEPS_BAR = (172, 341, 112, 8, 12)          # x, y, w, h, segments (slanted)
-PILL = (147, 358, 156, 40)
+TIME_BOX = (120, 276, 210, 76)              # octagon frame x, y, w, h
+STEPS_BOX = (145, 357, 160, 44)
+STEPS_BAR = (169, 388, 112, 6, 12)          # x, y, w, h, segments (slanted)
+SUN_PILLS = [(44, 268, 76, 38), (330, 268, 76, 38)]   # sunrise under heart, sunset under weather
 GEARS = {  # name: (centre, radius, teeth, spokes, ring)  -- rotating ones
     "gear_ring": ((225, 210), 74, 48, 10, True),
     "gear_hub": ((221, 168), 17, 12, 5, False),
@@ -264,23 +264,18 @@ def housings():
         o, i = RING[1] + 9, RING[1] + 4
         out.append(bevel_shape(f"M{x-o},{y}a{o},{o} 0 1 0 {2*o},0a{o},{o} 0 1 0 {-2*o},0Z",
                                f"M{x-i},{y}a{i},{i} 0 1 0 {2*i},0a{i},{i} 0 1 0 {-2*i},0Z"))
-    # brackets joining the housings (X-shaped arms like the reference)
-    br = ("M132,246 L150,234 L117,234 L104,252Z M318,246 L300,234 L333,234 L346,252Z"
-          "M150,310 L172,292 L135,300 L120,322Z M300,310 L278,292 L315,300 L330,322Z")
-    out.append(f'<path d="{br}" fill="url(#frame)" stroke="#9aa2a5" stroke-opacity=".35" stroke-width=".8"/>')
     # time octagon
     x, y, w, h = TIME_BOX
     out.append(bevel_shape(octagon(x, y, w, h, 18), octagon(x + 7, y + 6, w - 14, h - 12, 13), glow=True))
-    out.append(f'<path d="M{x+40},{y+50}H{x+w-40}" stroke="#2b3a30" stroke-width="1"/>')
+    out.append(f'<path d="M{x+40},{y+48}H{x+w-40}" stroke="#2b3a30" stroke-width="1"/>')
     # steps hexagon
     x, y, w, h = STEPS_BOX
     out.append(bevel_shape(octagon(x, y, w, h, 16), octagon(x + 6, y + 5, w - 12, h - 10, 12), glow=True))
-    # sun pill
-    x, y, w, h = PILL
-    out.append(bevel_shape(f"M{x+h/2},{y}H{x+w-h/2}A{h/2},{h/2} 0 0 1 {x+w-h/2},{y+h}H{x+h/2}A{h/2},{h/2} 0 0 1 {x+h/2},{y}Z",
+    # sun pills
+    for (x, y, w, h) in SUN_PILLS:
+      out.append(bevel_shape(f"M{x+h/2},{y}H{x+w-h/2}A{h/2},{h/2} 0 0 1 {x+w-h/2},{y+h}H{x+h/2}A{h/2},{h/2} 0 0 1 {x+h/2},{y}Z",
                            f"M{x+h/2},{y+4}H{x+w-h/2}A{h/2-4},{h/2-4} 0 0 1 {x+w-h/2},{y+h-4}H{x+h/2}A{h/2-4},{h/2-4} 0 0 1 {x+h/2},{y+4}Z"))
-    out.append(f'<line x1="{x+w/2}" y1="{y+9}" x2="{x+w/2}" y2="{y+h-9}" stroke="#7d868a" stroke-width="1.2"/>')
-    out += [screw(118, 98), screw(332, 98), screw(64, 290), screw(386, 290), screw(160, 70), screw(290, 70)]
+    out += [screw(118, 98), screw(332, 98), screw(70, 334), screw(380, 334), screw(160, 70), screw(290, 70)]
     return "".join(out)
 
 def slot_shading():

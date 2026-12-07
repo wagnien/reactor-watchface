@@ -4,7 +4,7 @@ The page mirrors gen_wff.py's layout by hand, so keep the two in step.
 """
 import base64, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from art import BEZEL, GAUGE, HR_C, WX_C, RING, STEPS_BAR, GEARS, HANDS, PIVOT, PILL
+from art import BEZEL, GAUGE, HR_C, WX_C, RING, STEPS_BAR, GEARS, HANDS, PIVOT, SUN_PILLS
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ def b64(p): return base64.b64encode(open(p, "rb").read()).decode()
 PNG = sorted(f[:-4] for f in os.listdir(f"{RES}/drawable-nodpi") if f.endswith(".png") and f != "preview.png")
 IMG = {n: "data:image/png;base64," + b64(f"{RES}/drawable-nodpi/{n}.png") for n in PNG}
 FONTS = {n: b64(f"{RES}/font/{n}.ttf") for n in ("orbitron_500", "inter_600", "inter_500")}
-GEO = dict(PIVOT=PIVOT, PILL=PILL, BEZEL=BEZEL, GAUGE=GAUGE, HR_C=HR_C, WX_C=WX_C, RING=RING, STEPS_BAR=STEPS_BAR, GEARS=GEARS, HANDS=HANDS)
+GEO = dict(PIVOT=PIVOT, SUN_PILLS=SUN_PILLS, BEZEL=BEZEL, GAUGE=GAUGE, HR_C=HR_C, WX_C=WX_C, RING=RING, STEPS_BAR=STEPS_BAR, GEARS=GEARS, HANDS=HANDS)
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -78,12 +78,11 @@ const [hx,hy]=G.HR_C; const heart=img('ic_heart',hx-15,hy-35,30,28,'live');
 const hrV=txt(hx-36,hy-16,72,38,'34px Int','#F4F7F6','','live'); txt(hx-30,hy+19,60,16,'14px Int5','#F4F7F6','','live').textContent='BPM';
 const [wx,wy]=G.WX_C; const wxI=img('wx_pc_day',wx-20,wy-41,40,40,'live');
 const wxT=txt(wx-42,wy-1,84,36,'30px Int','#F4F7F6','','live');
-img('ic_steps',172,317,22,22,'live'); const stepsV=txt(194,313,96,29,'25px Int','#F4F7F6','','live');
-const hm=txt(122,236,160,50,'42px Orb','#E2FFE8','flex-end','glow'), sec=txt(284,250,44,30,'23px Orb','#3DFF6E','flex-start','live glow');
-const wd=txt(136,285,68,23,'18px Int','#F4F7F6','flex-end'), dd=txt(204,283,42,26,'21px Orb','#3DFF6E','','glow'), mo=txt(246,285,68,23,'18px Int','#F4F7F6','flex-start');
+img('ic_steps',171,360,22,22,'live'); const stepsV=txt(193,357,92,29,'24px Int','#F4F7F6','','live');
+const hm=txt(125,278,160,50,'42px Orb','#E2FFE8','flex-end','glow'), sec=txt(287,292,44,30,'23px Orb','#3DFF6E','flex-start','live glow');
+const wd=txt(137,326,68,23,'18px Int','#F4F7F6','flex-end'), dd=txt(205,324,42,26,'21px Orb','#3DFF6E','','glow'), mo=txt(247,326,68,23,'18px Int','#F4F7F6','flex-start');
 const sun=c=>`<svg width="15" height="15" viewBox="0 0 24 24"><path d="M2 19h20M6 19a6 6 0 0 1 12 0M12 5v3M4.5 10.5l2 1.5M19.5 10.5l-2 1.5" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
-const [px,py]=G.PILL;
-el('div',`left:${px+6}px;top:${py+3}px`,'slot live',sun('#FFC72C')+'<div>07:05</div>'); el('div',`left:${px+80}px;top:${py+3}px`,'slot live',sun('#FF9A1F')+'<div>16:23</div>');
+el('div',`left:${G.SUN_PILLS[0][0]+3}px;top:${G.SUN_PILLS[0][1]+2}px`,'slot live',sun('#FFC72C')+'<div>07:05</div>'); el('div',`left:${G.SUN_PILLS[1][0]+3}px;top:${G.SUN_PILLS[1][1]+2}px`,'slot live',sun('#FF9A1F')+'<div>16:23</div>');
 function hand(n,cls){const [w,h,py]=G.HANDS[n];const e=img(n,G.PIVOT[0]-w/2,G.PIVOT[1]-py,w,h,cls);e.style.transformOrigin=`50% ${py/h*100}%`;return e}
 const hh=hand('hand_hour'),mh=hand('hand_minute'),sh=hand('hand_second','live'); img('cap',G.PIVOT[0]-13,G.PIVOT[1]-13,26,26,'live');
 function fit(){face.style.transform='scale('+watch.clientWidth/450+')'} addEventListener('resize',fit);fit();

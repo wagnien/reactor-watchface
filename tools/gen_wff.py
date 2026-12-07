@@ -1,7 +1,7 @@
 """Generate res/raw/watchface.xml (Watch Face Format v2, needed for weather) for Reactor."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from art import BEZEL, GAUGE, HR_C, WX_C, RING, STEPS_BAR, GEARS, HANDS, PIVOT, PILL
+from art import BEZEL, GAUGE, HR_C, WX_C, RING, STEPS_BAR, GEARS, HANDS, PIVOT, SUN_PILLS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(ROOT, "app", "src", "main", "res", "raw")
@@ -133,21 +133,21 @@ def weather():
 def digital(ambient):
     """HH:mm + seconds + date in the octagon."""
     color, deco = (DIMWHITE, "") if ambient else (MINT, GLOW)
-    sec = "" if ambient else text(284, 250, 44, 30, tmpl("%s", "[SECOND_Z]"), ORB, 23, GREEN, align="START", name="seconds", deco=GLOW)
-    hm = lambda h: text(122, 236, 160, 50, tmpl("%s:%s", h, "[MINUTE_Z]"), ORB, 42, color, align="END", deco=deco)
+    sec = "" if ambient else text(287, 292, 44, 30, tmpl("%s", "[SECOND_Z]"), ORB, 23, GREEN, align="START", name="seconds", deco=GLOW)
+    hm = lambda h: text(125, 278, 160, 50, tmpl("%s:%s", h, "[MINUTE_Z]"), ORB, 42, color, align="END", deco=deco)
     clock = condition([("h24" + ("a" if ambient else ""), "[IS_24_HOUR_MODE]", hm("[HOUR_0_23_Z]"))], hm("[HOUR_1_12_Z]"))
     day_col = "#FF2E9E63" if ambient else GREEN
-    date = (text(136, 285, 68, 23, "<Upper>" + tmpl("%s", "[DAY_OF_WEEK_S]") + "</Upper>", INTER, 18, WHITE if not ambient else DIMWHITE, align="END")
-            + text(204, 283, 42, 26, tmpl("%s", "[DAY_Z]"), ORB, 21, day_col, deco="" if ambient else GLOW)
-            + text(246, 285, 68, 23, "<Upper>" + tmpl("%s", "[MONTH_S]") + "</Upper>", INTER, 18, WHITE if not ambient else DIMWHITE, align="START"))
+    date = (text(137, 326, 68, 23, "<Upper>" + tmpl("%s", "[DAY_OF_WEEK_S]") + "</Upper>", INTER, 18, WHITE if not ambient else DIMWHITE, align="END")
+            + text(205, 324, 42, 26, tmpl("%s", "[DAY_Z]"), ORB, 21, day_col, deco="" if ambient else GLOW)
+            + text(247, 326, 68, 23, "<Upper>" + tmpl("%s", "[MONTH_S]") + "</Upper>", INTER, 18, WHITE if not ambient else DIMWHITE, align="START"))
     if ambient:
         return (f'<Group name="digital_ambient" x="0" y="0" width="450" height="450" alpha="0">'
                 f'{SHOW_IN_AMBIENT}{clock}{date}</Group>')
     return group("digital", clock + sec + date)
 
 def steps():
-    return (image(172, 317, 22, 22, "ic_steps")
-            + text(194, 313, 96, 29, tmpl("%s", "[STEP_COUNT]"), INTER, 25, WHITE, name="steps_value"))
+    return (image(171, 360, 22, 22, "ic_steps")
+            + text(193, 357, 92, 29, tmpl("%s", "[STEP_COUNT]"), INTER, 24, WHITE, name="steps_value"))
 
 def complication_slot(slot_id, rect, provider, ptype, name, tint):
     x, y, w, h = rect
@@ -199,8 +199,8 @@ def watchface():
     {group("data", battery() + heart() + weather() + steps())}
     {digital(False)}
     {digital(True)}
-    {complication_slot(0, (PILL[0] + 6, PILL[1] + 3, 70, 34), "SUNRISE_SUNSET", "SHORT_TEXT", "Sun slot", "#FFFFC72C")}
-    {complication_slot(1, (PILL[0] + 80, PILL[1] + 3, 70, 34), "NEXT_EVENT", "SHORT_TEXT", "Your slot", "#FFFF9A1F")}
+    {complication_slot(0, (SUN_PILLS[0][0] + 3, SUN_PILLS[0][1] + 2, 70, 34), "SUNRISE_SUNSET", "SHORT_TEXT", "Left slot (sun)", "#FFFFC72C")}
+    {complication_slot(1, (SUN_PILLS[1][0] + 3, SUN_PILLS[1][1] + 2, 70, 34), "NEXT_EVENT", "SHORT_TEXT", "Right slot (set to sunset)", "#FFFF9A1F")}
     {clock(False)}
     {clock(True)}
     {image(PIVOT[0] - 13, PIVOT[1] - 13, 26, 26, "cap", name="cap", extra=HIDE_IN_AMBIENT)}
