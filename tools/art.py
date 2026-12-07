@@ -20,7 +20,7 @@ C = 225
 # ---- shared geometry (gen_wff.py and make_preview.py import these) ----------
 PIVOT = (225, 210)                          # hands turn here (above centre, like the reference)
 BEZEL = (201, 221)                          # seconds ring radii
-SKIP_SEGMENTS = {59, 0, 29, 30}             # under the 12 and 6 o'clock triangles
+SKIP_SEGMENTS = {i % 60 for h in range(12) for i in (5 * h - 1, 5 * h)}  # under the hour markers
 GAUGE = (225, 112, 43, 55, -78, 78, 20)     # battery: cx, cy, r0, r1, start, end, segments
 HR_C, WX_C, RING = (100, 208), (350, 208), (40, 46)
 TIME_BOX = (117, 234, 216, 76)              # octagon frame x, y, w, h
@@ -228,7 +228,7 @@ def hour_markers(ambient=False):
             if not ambient:
                 out.append(f'<path d="{tri}" fill="{GREEN_HI}" opacity=".45" transform="translate(0 0)"/>')
             continue
-        r0, r1, w0, w1 = 184, 205, 1.7, 3.2   # half-widths in degrees-ish (converted below)
+        r0, r1, w0, w1 = BEZEL[0] + 1, BEZEL[1] - 1, 2.6, 3.4   # half-widths in degrees-ish (converted below)
         a = [pol(C, C, r0, deg - w0 * 180 / (math.pi * r0) * 2.2), pol(C, C, r1, deg - w1 * 180 / (math.pi * r1) * 2.2),
              pol(C, C, r1, deg + w1 * 180 / (math.pi * r1) * 2.2), pol(C, C, r0, deg + w0 * 180 / (math.pi * r0) * 2.2)]
         d = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in a) + "Z"
