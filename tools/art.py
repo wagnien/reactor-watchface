@@ -332,14 +332,16 @@ def blade(w, h, py, half, lume_len, ambient):
 
 def second_hand():
     w, h, py = HANDS["hand_second"]; c = w / 2
-    return (f'<g filter="url(#glow)"><path d="M{c-0.8},2H{c+0.8}L{c+1.4},{h-4}H{c-1.4}Z" fill="{GREEN}"/>'
-            f'<circle cx="{c}" cy="{py}" r="4.5" fill="{GREEN}"/></g>')
+    red = "#FF2E3C"
+    return (f'<g filter="url(#glow)"><path d="M{c-0.8},2H{c+0.8}L{c+1.4},{h-4}H{c-1.4}Z" fill="{red}"/>'
+            f'<circle cx="{c}" cy="{py}" r="4.5" fill="{red}"/></g>'
+            f'<path d="M{c},4V{py-8}" stroke="#ffb3b8" stroke-width=".6" opacity=".8"/>')
 
 def cap():
     return (f'<circle cx="13" cy="13" r="12" fill="url(#dome)" stroke="#1c2123" stroke-width="1"/>'
             f'<circle cx="13" cy="13" r="7" fill="#0d1011" stroke="#b9c0c3" stroke-width="1.2"/>'
             f'<path d="M7.5,9.5A7,7 0 0 1 13,6" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8"/>'
-            f'<circle cx="13" cy="13" r="3.2" fill="{GREEN}" filter="url(#glow)"/>')
+            f'<circle cx="13" cy="13" r="3.2" fill="#FF2E3C" filter="url(#glow)"/>')  # matches the red second hand
 
 # ---- icons ---------------------------------------------------------------------------
 def heart():
